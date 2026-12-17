@@ -1,0 +1,17 @@
+=== NAME SERVICE ===
+Registered: {'example.com': '192.168.1.1', 'lab-server': '10.0.0.5', 'backup-storage': '/mnt/backup-01'}
+Resolve example.com     -> 192.168.1.1
+Resolve lab-server      -> 10.0.0.5
+Resolve backup-storage  -> /mnt/backup-01
+Resolve unknown-host   -> ERROR: Name 'unknown-host' not found
+Register duplicate     -> ERROR: 'lab-server' is already registered
+Update lab-server: 10.0.0.5 -> 10.0.0.99
+
+=== DIRECTORY SERVICE ===
+Search john_doe    : {'email': 'john@example.com', 'role': 'admin'}
+Search alice_smith : {'email': 'alice@company.com', 'role': 'staff'}
+Search bob         -> ERROR: Object 'bob' not found
+Update alice_smith role -> manager, add status=active
+After update       : {'email': 'alice@company.com', 'role': 'manager', 'status': 'active'}
+Find role=admin    : ['john_doe']
+john_doe unchanged : {'email': 'john@example.com', 'role': 'admin'}
