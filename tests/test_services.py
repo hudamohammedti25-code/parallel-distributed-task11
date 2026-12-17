@@ -94,5 +94,25 @@ class TestDirectoryService(unittest.TestCase):
         self.assertEqual(len(self.ds.search("counter")), 101)   # n + 100 keys, none lost
 
 
+class TestLectureInterface(unittest.TestCase):
+    def test_name_service_methods(self):
+        ns = NameService()
+        ns.register_name("lab-server", "10.0.0.5")
+        self.assertEqual(ns.resolve_name("lab-server"), "10.0.0.5")
+        self.assertEqual(ns.resolve_name("nope"), "Resource not found")
+        self.assertTrue(ns.update_resource("lab-server", "10.0.0.99"))
+        self.assertEqual(ns.resolve_name("lab-server"), "10.0.0.99")
+        self.assertFalse(ns.update_resource("nope", "1.1.1.1"))
+
+    def test_directory_service_methods(self):
+        ds = DirectoryService()
+        ds.register_object("alice", {"email": "a@c.com", "role": "staff"})
+        self.assertIn("staff", ds.search_object("alice"))
+        self.assertEqual(ds.search_object("bob"), "bob -> Object not found")
+        self.assertTrue(ds.update_object("alice", {"role": "manager"}))
+        self.assertEqual(ds.search("alice"), {"email": "a@c.com", "role": "manager"})
+        self.assertFalse(ds.update_object("bob", {"role": "x"}))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -84,6 +84,28 @@ class NameService:
         with self._lock:
             return dict(self._table)
 
+    # ---- Interface of the lecture examples (Module 1 and 3) ----
+    def register_name(self, resource_name, resource_location):
+        self.register(resource_name, resource_location)
+        print(f"Resource '{resource_name}' registered at '{resource_location}'")
+
+    def resolve_name(self, resource_name):
+        """Lecture style: returns a message instead of raising when the name is missing."""
+        try:
+            return self.resolve(resource_name)
+        except NameNotFoundError:
+            return "Resource not found"
+
+    def update_resource(self, name, new_location):
+        """Lecture style update: prints the result and returns True or False."""
+        try:
+            old = self.update(name, new_location)
+        except NameNotFoundError:
+            print(f"Resource '{name}' not found")
+            return False
+        print(f"Resource '{name}' updated from '{old}' to new location: '{new_location}'")
+        return True
+
 
 class DirectoryService:
     """Stores objects with attributes (metadata)."""
@@ -128,3 +150,25 @@ class DirectoryService:
             if key not in self._objects:
                 raise ObjectNotFoundError(f"Object '{object_id}' not found")
             del self._objects[key]
+
+    # ---- Interface of the lecture examples (Module 2 and 3) ----
+    def register_object(self, object_name, attributes):
+        self.register(object_name, **attributes)
+        print(f"Object '{object_name}' registered with attributes {attributes}")
+
+    def search_object(self, object_name):
+        """Lecture style: returns a readable string, including when the object is missing."""
+        try:
+            return f"{object_name} -> {self.search(object_name)}"
+        except ObjectNotFoundError:
+            return f"{object_name} -> Object not found"
+
+    def update_object(self, object_name, new_attributes):
+        """Lecture style update: merges new attributes, prints the result, returns True or False."""
+        try:
+            result = self.update(object_name, **new_attributes)
+        except ObjectNotFoundError:
+            print(f"Object '{object_name}' not found")
+            return False
+        print(f"Object '{object_name}' updated: {result}")
+        return True

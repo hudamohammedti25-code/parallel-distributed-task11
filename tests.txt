@@ -6,6 +6,14 @@ test_search_returns_copy (test_services.TestDirectoryService.test_search_returns
 test_unknown_object (test_services.TestDirectoryService.test_unknown_object) ... ok
 test_update_does_not_affect_others (test_services.TestDirectoryService.test_update_does_not_affect_others) ... ok
 test_update_keeps_other_attributes (test_services.TestDirectoryService.test_update_keeps_other_attributes) ... ok
+test_directory_service_methods (test_services.TestLectureInterface.test_directory_service_methods) ... Object 'alice' registered with attributes {'email': 'a@c.com', 'role': 'staff'}
+Object 'alice' updated: {'email': 'a@c.com', 'role': 'manager'}
+Object 'bob' not found
+ok
+test_name_service_methods (test_services.TestLectureInterface.test_name_service_methods) ... Resource 'lab-server' registered at '10.0.0.5'
+Resource 'lab-server' updated from '10.0.0.5' to new location: '10.0.0.99'
+Resource 'nope' not found
+ok
 test_case_insensitive (test_services.TestNameService.test_case_insensitive) ... ok
 test_concurrent_registration (test_services.TestNameService.test_concurrent_registration) ... ok
 test_duplicate_rejected (test_services.TestNameService.test_duplicate_rejected) ... ok
@@ -17,6 +25,6 @@ test_update_returns_old_and_changes (test_services.TestNameService.test_update_r
 test_update_unknown (test_services.TestNameService.test_update_unknown) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.039s
+Ran 19 tests in 0.035s
 
 OK

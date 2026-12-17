@@ -11,7 +11,7 @@ Parallel and Distributed Systems, Session 11: Name Service & Directory Service
 |---|---|
 | `services.py` | `NameService` and `DirectoryService` classes |
 | `main.py` | Demo with the assignment data (`output.txt` is a saved run) |
-| `tests/test_services.py` | 17 unit tests (`tests.txt` is a saved run) |
+| `tests/test_services.py` | 19 unit tests (`tests.txt` is a saved run) |
 
 ## Run
 ```

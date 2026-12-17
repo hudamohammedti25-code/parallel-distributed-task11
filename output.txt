@@ -1,17 +1,31 @@
 === NAME SERVICE ===
-Registered: {'example.com': '192.168.1.1', 'lab-server': '10.0.0.5', 'backup-storage': '/mnt/backup-01'}
-Resolve example.com     -> 192.168.1.1
-Resolve lab-server      -> 10.0.0.5
-Resolve backup-storage  -> /mnt/backup-01
-Resolve unknown-host   -> ERROR: Name 'unknown-host' not found
-Register duplicate     -> ERROR: 'lab-server' is already registered
-Update lab-server: 10.0.0.5 -> 10.0.0.99
+Resource 'example.com' registered at '192.168.1.1'
+Resource 'lab-server' registered at '10.0.0.5'
+Resource 'backup-storage' registered at '/mnt/backup-01'
+
+resolve_name('example.com') -> 192.168.1.1
+resolve_name('lab-server') -> 10.0.0.5
+resolve_name('backup-storage') -> /mnt/backup-01
+resolve_name('unknown-host') -> Resource not found
+resolve('unknown-host') raised NameNotFoundError: Name 'unknown-host' not found
+Duplicate registration refused: 'lab-server' is already registered
+
+-- Dynamic update of a location --
+Resource 'lab-server' updated from '10.0.0.5' to new location: '10.0.0.99'
+resolve_name('lab-server') -> 10.0.0.99
+Resource 'no-such-server' not found
 
 === DIRECTORY SERVICE ===
-Search john_doe    : {'email': 'john@example.com', 'role': 'admin'}
-Search alice_smith : {'email': 'alice@company.com', 'role': 'staff'}
-Search bob         -> ERROR: Object 'bob' not found
-Update alice_smith role -> manager, add status=active
-After update       : {'email': 'alice@company.com', 'role': 'manager', 'status': 'active'}
-Find role=admin    : ['john_doe']
-john_doe unchanged : {'email': 'john@example.com', 'role': 'admin'}
+Object 'john_doe' registered with attributes {'email': 'john@example.com', 'role': 'admin'}
+Object 'alice_smith' registered with attributes {'email': 'alice@company.com', 'role': 'staff'}
+
+john_doe -> {'email': 'john@example.com', 'role': 'admin'}
+alice_smith -> {'email': 'alice@company.com', 'role': 'staff'}
+unknown_user -> Object not found
+
+-- Dynamic update of attributes --
+Object 'alice_smith' updated: {'email': 'alice@company.com', 'role': 'manager', 'status': 'active'}
+Object 'unknown_user' not found
+alice_smith -> {'email': 'alice@company.com', 'role': 'manager', 'status': 'active'}
+john_doe -> {'email': 'john@example.com', 'role': 'admin'} (unchanged)
+find_by_attribute('role', 'admin') -> ['john_doe']
